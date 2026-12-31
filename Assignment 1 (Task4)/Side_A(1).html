@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side A — Chennai Listening Club</title>
+<style>
+:root{--ink:#1c1b18;--paper:#f6f1e5;--red:#c83817;--lime:#e1f572}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:Arial,Helvetica,sans-serif}
+main{max-width:1590px;margin:auto}
+header,.info,.set,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{margin:0 5%;padding:22px 0;border-bottom:1.5px solid var(--ink)}
+.brand{display:flex;gap:9px;align-items:center;font-size:32px;font-weight:900;letter-spacing:-2px}
+.brand:before{content:"";width:33px;height:33px;border-radius:50%;background:radial-gradient(var(--paper) 7%,var(--ink) 9% 27%,var(--paper) 28% 31%,var(--ink) 32% 47%,var(--paper) 48% 51%,var(--ink) 52%)}
+.place,.date,.index,footer,.tag{font:700 14px/1.25 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase}
+button{cursor:pointer;border:1.5px solid;background:transparent;color:inherit;border-radius:50px;min-height:40px;padding:8px 17px;font:bold 14px Arial}
+button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid #125bc1;outline-offset:5px}
+.hero{padding:5% 5% 6%;display:grid;grid-template-columns:49% 51%;align-items:center}
+.date{display:flex;align-items:center;gap:12px}
+.date:before{content:"";display:inline-block;width:29px;height:12px;background:var(--red);transform:skewX(-18deg)}
+h1{font-size:clamp(4rem,8.8vw,142px);line-height:.97;letter-spacing:-.066em;margin:.26em 0 .24em}
+h1 em{color:var(--red);font-family:Georgia,'Times New Roman',serif;font-weight:normal;letter-spacing:-.075em}
+.intro{font-size:clamp(17px,1.55vw,23px);line-height:1.45;max-width:26em;margin:0 0 1.35em}
+.cta{display:inline-flex;align-items:center;gap:26px;text-decoration:none;font-weight:bold;font-size:17px;padding:16px 24px;border-radius:40px}
+.cta {
+  background: #1c1b18;
+  color: white;
+  transition: transform .3s ease, background-color .3s ease;
+}
+.cta:hover, .cta:focus-visible {
+  transform: translateY(-5px) scale(1.04);
+  background-color: #ae3014;
+}
+.cta svg{width:22px;height:19px}
+.art{position:relative;width:100%;aspect-ratio:1.28;isolation:isolate}
+.disc{position:absolute;right:0;top:10%;width:65%;aspect-ratio:1;border-radius:50%;box-shadow:5px 14px 20px #24190932;background:radial-gradient(circle,var(--paper) 0 1.7%,#181817 1.8% 2.6%,transparent 2.7%),radial-gradient(circle,#e1f572 0 30%,#101010 30.4% 33%,transparent 33.2%),conic-gradient(from 0deg,#111 5%,#555 13%,#171717 21%,#111 38%,#3d3d3d 45%,#101010 55%,#515151 64%,#111 72%,#282828 88%,#111);animation:spin 9s linear infinite}
+.disc:before{content:"";position:absolute;inset:1%;border-radius:50%;background:repeating-radial-gradient(transparent 0 2px,#0008 2.5px 3px);mask-image:radial-gradient(transparent 0 24%,black 25% 69%,transparent 70%)}
+.disc:after{content:"A";display:grid;place-items:center;position:absolute;inset:35% 45% 55%;font-weight:900;font-size:clamp(15px,2.3vw,37px)}
+@keyframes spin { from {transform:rotate(0deg)} to {transform:rotate(360deg)} }
+.sleeve{position:absolute;inset:5% auto auto 3%;width:69%;aspect-ratio:1;box-shadow:2px 15px 30px #2a130a38;transform:rotate(-7deg);transition:transform .45s ease}
+.art:hover .sleeve{transform:translateX(-5%) rotate(-3deg)}
+.sleeve svg{width:100%;display:block}
+.marquee{overflow:hidden;background:var(--ink);color:var(--lime);padding:17px 0}
+.track { display:flex; width:max-content; animation: scroll 24s linear infinite; }
+.group{display:flex;flex:none;align-items:center;justify-content:space-around;min-width:100vw;gap:2.3vw;white-space:nowrap;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(21px,2.4vw,39px);padding-inline:1.15vw}
+.group b{font-size:1.18em;line-height:1;font-weight:400}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.paused .track, .paused .disc { animation-play-state: paused; }
+.program{padding:5%}
+h2{font-size:clamp(36px,5vw,72px);letter-spacing:-.055em;margin:0}
+.info{margin-bottom:2em;align-items:baseline}
+.set{border-top:1px solid #979380;padding:24px 0;display:grid;grid-template-columns:1fr 1.7fr 2.3fr}
+.set h3{font-size:clamp(21px,2.2vw,32px);letter-spacing:-.04em;margin:0}
+.set p{line-height:1.5;font-size:17px;margin:0}
+footer{border-top:1.5px solid var(--ink);margin:0 5%;padding:22px 0}
+footer a{color:inherit}
+@media(max-width:760px){
+ .place{display:none}.hero{grid-template-columns:1fr;padding:36px 6% 26px}.art{margin:30px auto 0;width:min(96%,430px)}
+ h1{font-size:clamp(58px,16vw,105px)}.date{font-size:12px}.group{gap:20px;padding-inline:10px}.set{grid-template-columns:1fr;gap:10px}
+ .info{align-items:start;flex-direction:column;margin-bottom:20px}.brand{font-size:26px}.program{padding:36px 6%}footer{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.cta,.sleeve{transition:none}.disc,.track{animation-play-state:paused}.playing .disc,.playing .track{animation-play-state:running}}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+<header>
+<div class="brand">Side A</div><div class="place">Chennai Listening Club</div>
+<button id="motion" type="button">Pause motion</button>
+</header>
+<div class="hero">
+<div>
+<div class="date">Friday, 15 January 2027</div>
+<h1>Vinyl<br><em>Fridays</em></h1>
+<p class="intro">Three records, one turntable. Join us for an evening of jazz, soul and funk in Chennai.</p>
+<a class="cta" href="#sets">See the line-up <svg aria-hidden="true" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 9h19M12 1l8 8-8 8"/></svg></a>
+</div>
+<div class="art" aria-hidden="true">
+<div class="disc"></div>
+<div class="sleeve">
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="400" fill="#ed4c25"/>
+<path fill="#201c19" d="M0 0h400v17H0z"/>
+<g font-family="Arial,sans-serif" font-weight="900" fill="#201c19">
+<text x="22" y="59" font-size="22" letter-spacing="-1">SIDE A</text><text x="374" text-anchor="end" y="57" font-size="13">STEREO  /  33⅓ RPM</text>
+</g>
+<defs><g id="petal"><ellipse cx="200" cy="130" rx="35" ry="77"/></g>
+<g id="cross"><use href="#petal"/><use href="#petal" transform="rotate(90 200 200)"/><use href="#petal" transform="rotate(180 200 200)"/><use href="#petal" transform="rotate(270 200 200)"/></g></defs>
+<g fill="#231e19" transform="translate(0 5) rotate(15 200 200)"><use href="#cross"/><use href="#cross" transform="rotate(30 200 200)"/><use href="#cross" transform="rotate(60 200 200)"/></g>
+<circle cx="200" cy="205" r="66" fill="#ffe7b7"/><circle cx="200" cy="205" r="53" fill="#ed4c25"/><circle cx="200" cy="205" r="38" fill="#ffe7b7"/><circle cx="200" cy="205" r="11" fill="#231e19"/>
+<g font-family="Arial,sans-serif" font-size="13" font-weight="bold" fill="#201c19">
+<text x="23" y="377">CHENNAI</text><text x="375" text-anchor="end" y="377">LISTENING SERIES   01</text>
+</g></svg>
+</div>
+</div>
+</div>
+<div class="marquee">
+<div class="track">
+<div class="group"><span>Jazz</span><b>✦</b><span>Soul</span><b>✦</b><span>Funk</span><b>✦</b><span>Vinyl Fridays</span><b>✦</b><span>Chennai</span><b>✦</b></div>
+<div class="group" aria-hidden="true"><span>Jazz</span><b>✦</b><span>Soul</span><b>✦</b><span>Funk</span><b>✦</b><span>Vinyl Fridays</span><b>✦</b><span>Chennai</span><b>✦</b></div>
+</div>
+</div>
+</div>
+<section class="program" id="sets">
+<div class="info"><h2>The line-up</h2><span class="tag">15 January · 6–9 pm</span></div>
+<div class="set"><span class="index">6 pm</span><h3>Twilight jazz</h3><p>A piano trio opens the evening with a mix of slow ballads and swing.</p></div>
+<div class="set"><span class="index">7 pm</span><h3>Southern soul</h3><p>A full side of warm vocals, Hammond organ and brass.</p></div>
+<div class="set"><span class="index">8 pm</span><h3>Late-night funk</h3><p>Syncopated bass and a horn section close the session.</p></div>
+</section>
+<footer><span>Side A · Chennai</span><a href="#home">Back to top ↑</a></footer>
+</main>
+<script>
+const button = document.getElementById('motion');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function setPaused(stop) {
+  document.body.classList.toggle('paused', stop);
+  document.body.classList.toggle('playing', !stop);
+  button.textContent = stop ? 'Resume motion' : 'Pause motion';
+}
+setPaused(motion.matches);
+button.addEventListener('click', () => setPaused(!document.body.classList.contains('paused')));
+motion.addEventListener('change', () => setPaused(motion.matches));
+</script>
+</body>
+</html>
