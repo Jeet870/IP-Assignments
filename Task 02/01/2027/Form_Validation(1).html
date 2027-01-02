@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form validation | JavaScript workshop</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:18px;
+    background:#eff3fa; color:#192842; font:16px/1.4 Arial,sans-serif }
+  main { width:min(100%,470px); min-width:0; background:white; padding:clamp(20px,5vw,34px);
+    border:1px solid #d4ddeb; border-radius:20px; box-shadow:0 15px 50px #18395b10 }
+  header { display:flex; align-items:center; gap:10px; color:#344abb;
+    font-size:12px; font-weight:bold; letter-spacing:.1em; text-transform:uppercase }
+  header span { background:#edf0ff; border-radius:9px; padding:6px 9px;
+    font: bold 16px monospace; letter-spacing:-1px }
+  h1 { font-size:clamp(25px,6vw,31px); margin:19px 0 5px; letter-spacing:-1px; line-height:1.15 }
+  p { margin:0; color:#515f77; font-size:14px }
+  label { display:block; margin:19px 0 6px; font-weight:bold; font-size:15px }
+  input,button { font:inherit; border-radius:9px; padding:12px; min-width:0 }
+  input { width:100%; border:1px solid #a3afc4; color:inherit; background:white }
+  input::placeholder { color:#68768b }
+  :focus-visible { outline:3px solid #9baaf5; outline-offset:2px }
+  input[aria-invalid="true"] { border-color:#bb2737; background:#fff9f9 }
+  input[aria-invalid="false"] { border-color:#1d805c }
+  small { display:block; color:#a11c2b; margin-top:5px; font-size:14px }
+  small:empty, #result:empty { display:none }
+  .actions { display:flex; gap:10px; margin-top:22px }
+  button { cursor:pointer; border:1px solid #c6cfdb; color:#263453; background:white; font-weight:bold }
+  button:hover { background:#eef2fd }
+  button[type="submit"] { flex:1; color:white; background:#354abe; border-color:#354abe }
+  button[type="submit"]:hover { background:#223594 }
+  #result { margin-top:17px; background:#e7f7ee; color:#115b40; padding:12px; border-radius:9px; font-weight:bold }
+  footer { color:#586681; margin-top:20px; font-size:13px; text-align:center }
+</style>
+</head>
+<body>
+<main>
+  <header><span aria-hidden="true">&lt;/&gt;</span> JavaScript workshop</header>
+  <h1>Registration details</h1>
+  <p>All three fields are required.</p>
+  <form id="form" novalidate>
+    <label for="fullName">Full name</label>
+    <input id="fullName" autocomplete="name" placeholder="Your name" required aria-describedby="nameError">
+    <small id="nameError" aria-live="polite"></small>
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="emailError">
+    <small id="emailError" aria-live="polite"></small>
+
+    <label for="mobile">Indian mobile number</label>
+    <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national"
+           placeholder="10 digits without +91" required aria-describedby="mobileError">
+    <small id="mobileError" aria-live="polite"></small>
+
+    <div class="actions">
+      <button type="submit">Validate form</button>
+      <button type="reset">Clear</button>
+    </div>
+    <p id="result" role="status"></p>
+  </form>
+  <footer>Practice form. Your details stay in this browser.</footer>
+</main>
+<script>
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+
+// Each pattern checks the entire field, from ^ to $.
+const rules = {
+  fullName: /^\p{L}[\p{L}\p{M}]*(?:[ '’-]\p{L}[\p{L}\p{M}]*)*$/u,
+  email: /^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i,
+  mobile: /^[6-9]\d{9}$/
+};
+
+const messages = {
+  fullName: "Use letters, with spaces, hyphens or apostrophes between words.",
+  email: "Enter an address such as name@example.com.",
+  mobile: "Enter 10 digits starting with 6, 7, 8 or 9."
+};
+
+function validate(field) {
+  const value = field.value.trim();
+  const valid = rules[field.id].test(value);
+  const error = document.getElementById(field.getAttribute("aria-describedby"));
+  field.setAttribute("aria-invalid", String(!valid));
+  error.textContent = valid ? "" : (value ? messages[field.id] : "This field is required.");
+  return valid;
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const fields = [...form.querySelectorAll("input")];
+  const invalid = fields.filter(field => !validate(field));
+  result.textContent = invalid.length ? "" : "All three fields are valid.";
+  if (invalid.length) invalid[0].focus();
+});
+
+form.addEventListener("input", function (event) {
+  result.textContent = "";
+  if (event.target.hasAttribute("aria-invalid")) validate(event.target);
+});
+
+form.addEventListener("reset", function () {
+  result.textContent = "";
+  form.querySelectorAll("small").forEach(error => error.textContent = "");
+  form.querySelectorAll("input").forEach(field => field.removeAttribute("aria-invalid"));
+});
+</script>
+</body>
+</html>
