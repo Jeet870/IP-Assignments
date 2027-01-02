@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee registration | Staffbook</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#142e35; --green:#006b56; --line:#d9e2df; --muted:#52686d; --red:#aa2637 }
+body { margin:0; background:#f3f6f5; color:var(--ink); font:16px/1.45 system-ui,sans-serif }
+header { background:#103a39; color:white }
+nav,main { width:min(940px,92%); margin:auto }
+nav,.brand,.heading,.actions,.directory-head,.notice,.buttons { display:flex; align-items:center; gap:12px }
+nav,.heading,.directory-head,.notice { justify-content:space-between }
+nav { min-height:65px }
+.brand { font-size:21px; font-weight:750; letter-spacing:-.6px; gap:9px }
+nav a { color:#e5f8f1; font-weight:600; font-size:14px; text-decoration:none }
+nav a:hover { text-decoration:underline }
+main { padding:30px 0 60px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(24px,4vw,32px); letter-spacing:-1px; line-height:1.2 }
+h2 { font-size:20px; letter-spacing:-.5px }
+p { color:var(--muted); font-size:14px; margin-top:6px }
+form,#directory { margin-top:20px; border:1px solid var(--line); border-radius:16px; background:white; box-shadow:0 4px 12px #14383406 }
+fieldset { margin:0; border:none; padding:0; min-width:0 }
+form { padding:24px 28px }
+legend { font-weight:700; font-size:17px; padding:0 0 14px }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 22px }
+fieldset+fieldset { margin-top:24px; padding-top:0 }
+fieldset+fieldset legend { width:100%; border-top:1px solid var(--line); padding-top:20px }
+label { display:block; font-size:14px; font-weight:600; margin-bottom:6px }
+input,select,button { font:inherit; color:inherit; border-radius:8px }
+input,select { width:100%; min-width:0; height:44px; padding:9px 12px; border:1px solid #adbfbc; background:white; font-size:15px }
+input::placeholder { color:#687a7e }
+input:focus,select:focus { outline:3px solid #cef0e6; border-color:var(--green) }
+[aria-invalid="true"] { border-color:var(--red); background:#fffafa }
+small { color:var(--red); display:block; margin-top:4px; font-size:13px }
+small:empty,[hidden] { display:none !important }
+button { background:white; padding:10px 17px; border:1px solid #bccac7; font-size:14px; font-weight:650; cursor:pointer }
+button:hover { background:#f1f6f5 }
+button:focus-visible,a:focus-visible { outline:3px solid #449cbd; outline-offset:3px }
+.primary { background:var(--green); border-color:var(--green); color:white }
+.primary:hover { background:#005241 }
+.actions { margin-top:24px; justify-content:flex-end }
+#storage { margin-top:12px; font-size:13px }
+#directory { overflow:hidden; scroll-margin-top:15px }
+.directory-head { padding:20px 24px; flex-wrap:wrap }
+#count { background:#e1f3eb; color:#006149; border-radius:22px; font-size:14px; padding:3px 10px; margin-left:5px; vertical-align:middle }
+.empty { text-align:center; padding:22px 18px 30px; margin:0; border-top:1px solid var(--line) }
+table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px }
+td,th { text-align:left; padding:15px 12px; border-top:1px solid var(--line); overflow-wrap:anywhere }
+th { font-size:13px; color:var(--muted); background:#f6f9f8 }
+td:first-child,th:first-child { padding-left:24px; width:20% }
+th:nth-child(2) { width:24% }
+th:nth-child(3) { width:20% }
+th:nth-child(4) { width:17% }
+td span { display:block; color:var(--muted); font-size:13px; margin-top:4px }
+.buttons { gap:6px; flex-wrap:wrap }
+.buttons button,.notice button { padding:6px 10px; font-size:13px }
+.remove { color:var(--red) }
+.notice { background:#e3f5ec; border:1px solid #a6d6c2; color:#115a46; padding:12px 18px; margin-top:18px; border-radius:10px; font-size:15px; overflow-wrap:anywhere }
+#noticeText { min-width:0 }
+@media(max-width:820px) {
+ table,tbody,tr,td { display:block; width:100% }
+ thead { display:none }
+ tr { border-top:1px solid var(--line); padding:15px 20px }
+ td,td:first-child { padding:5px 0; width:100%; border:0 }
+ td:before { content:attr(data-label); display:block; color:var(--muted); font-size:12px; font-weight:bold; margin-bottom:2px }
+ td span { margin-top:1px }
+}
+@media(max-width:600px) {
+ main { padding-top:24px }
+ .grid { grid-template-columns:1fr; gap:13px }
+ form { padding:20px 16px }
+ .actions { flex-wrap:wrap; gap:8px }
+ .actions button { flex:auto; padding:11px 9px }
+ .directory-head { padding:17px }
+ .brand { font-size:19px }
+ nav a { font-size:13px }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Page navigation">
+    <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect width="32" height="32" rx="9" fill="#adf2d6"/>
+      <circle cx="13" cy="11" r="4" stroke="#103a39" stroke-width="2.3"/>
+      <path d="M6 24v-1a7 6 0 0 1 14 0v1m4-11v7m-3.5-3.5h7" stroke="#103a39" stroke-width="2.3" stroke-linecap="round"/>
+    </svg>Staffbook</div>
+    <a href="#directory">Employee list ↓</a>
+  </nav>
+</header>
+<main>
+  <h1 id="title">Employee registration</h1>
+  <p>Enter the employee’s contact and job details. All fields are required.</p>
+  <div id="notice" class="notice" hidden>
+    <span id="noticeText" role="status"></span>
+    <button type="button" id="undo" hidden>Undo</button>
+  </div>
+
+  <form id="employeeForm" novalidate>
+    <fieldset>
+      <legend>Employee details</legend>
+      <div class="grid">
+        <div><label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" required maxlength="100" autocomplete="name" placeholder="Employee’s full name">
+          <small></small></div>
+        <div><label for="employeeId">Employee ID</label>
+          <input id="employeeId" name="employeeId" required maxlength="20" placeholder="e.g. EMP-104" autocomplete="off">
+          <small></small></div>
+        <div><label for="email">Work email</label>
+          <input id="email" name="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com">
+          <small></small></div>
+        <div><label for="phone">Mobile number (India)</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel-national" inputmode="numeric" placeholder="10 digits without +91">
+          <small></small></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Job details</legend>
+      <div class="grid">
+        <div><label for="department">Department</label>
+          <select id="department" name="department" required>
+            <option value="">Select department</option>
+            <option>Engineering</option><option>Finance</option><option>Human Resources</option>
+            <option>Marketing</option><option>Operations</option><option>Sales</option><option>Other</option>
+          </select><small></small></div>
+        <div><label for="job">Job title</label>
+          <input id="job" name="job" required maxlength="90" autocomplete="organization-title" placeholder="e.g. Software Engineer">
+          <small></small></div>
+        <div><label for="joining">Joining date</label>
+          <input id="joining" name="joining" type="date" required>
+          <small></small></div>
+        <div><label for="type">Employment type</label>
+          <select id="type" name="type" required>
+            <option value="">Select employment type</option><option>Full-time</option>
+            <option>Part-time</option><option>Contract</option><option>Internship</option>
+          </select><small></small></div>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="clear">Clear form</button>
+      <button type="submit" class="primary" id="submit">Register employee</button>
+    </div>
+  </form>
+  <p id="storage">Practice form. Records stay in this tab’s session and are never sent to a server.</p>
+  <section id="directory" aria-labelledby="listTitle">
+    <div class="directory-head"><h2 id="listTitle">Registered employees <span id="count">0</span></h2></div>
+    <p class="empty" id="empty">No employees registered yet.</p>
+    <table id="table" hidden>
+      <thead><tr><th>Employee</th><th>Contact</th><th>Role</th><th>Employment</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId("employeeForm");
+const fields = [...form.querySelectorAll("input, select")];
+const storageKey = "staffbook.demo.v1";
+let employees = [];
+let editing = -1;
+let removed = null;
+
+// Use this tab only. The form also works if browser storage is blocked.
+function memoryOnly() {
+  byId("storage").textContent = "Storage unavailable. Records are kept in memory only until you reload.";
+}
+try {
+  const data = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
+  if (Array.isArray(data) && data.every(item =>
+      item && fields.every(f => typeof item[f.name] === "string"))) employees = data;
+} catch { memoryOnly(); }
+
+const rules = {
+  fullName: [/^\p{L}[\p{L}\p{M}]*(?:(?:\. ?|[ ’'-])\p{L}[\p{L}\p{M}]*)*\.?$/u,
+    "Use letters with spaces, initials, hyphens or apostrophes."],
+  employeeId: [/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/,
+    "Use letters or digits with optional hyphens between groups."],
+  email: [/^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i,
+    "Enter a work email such as name@example.com."],
+  phone: [/^[6-9]\d{9}$/, "Enter 10 digits starting with 6, 7, 8 or 9."],
+  job: [/[\p{L}]/u, "Enter a job title containing letters."]
+};
+
+function validate(field) {
+  const key = field.name;
+  const value = field.value.trim();
+  let error = "";
+  if (!value) error = "This field is required.";
+  else if (rules[key] && !rules[key][0].test(value)) error = rules[key][1];
+  else if (!field.validity.valid) error = "Enter a valid value.";
+  else if (key === "employeeId" || key === "email") {
+    const duplicate = employees.some((row, index) =>
+      index !== editing && row[key].toLowerCase() === value.toLowerCase());
+    if (duplicate) error = key === "email" ? "This email is already registered." : "This employee ID is already registered.";
+  }
+  field.nextElementSibling.textContent = error;
+  field.setAttribute("aria-invalid", String(Boolean(error)));
+  return !error;
+}
+
+for (const field of fields) {
+  const hint = field.nextElementSibling;
+  hint.id = field.id + "Error";
+  hint.setAttribute("aria-live", "polite");
+  field.setAttribute("aria-describedby", hint.id);
+  field.addEventListener("input", () => {
+    if (field.hasAttribute("aria-invalid")) validate(field);
+    if (!removed) byId("notice").hidden = true;
+  });
+}
+
+function notify(text, canUndo = false) {
+  if (!canUndo) removed = null;
+  byId("noticeText").textContent = text;
+  byId("notice").hidden = !text;
+  byId("undo").hidden = !canUndo;
+}
+
+function resetForm() {
+  editing = -1;
+  form.reset();
+  for (const field of fields) {
+    field.removeAttribute("aria-invalid");
+    field.nextElementSibling.textContent = "";
+  }
+  byId("title").textContent = "Employee registration";
+  byId("submit").textContent = "Register employee";
+  byId("clear").textContent = "Clear form";
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const invalid = fields.filter(field => !validate(field));
+  if (invalid.length) {
+    if (!removed) notify("");
+    invalid[0].focus();
+    return;
+  }
+  const employee = {};
+  for (const field of fields) employee[field.name] = field.value.trim();
+  const isNew = editing === -1;
+  if (isNew) employees.push(employee);
+  else employees[editing] = employee;
+  saveAndRender();
+  resetForm();
+  notify(employee.fullName + (isNew ? " registered successfully." : " updated successfully."));
+  window.scrollTo(0, 0);
+});
+
+function edit(index) {
+  if (fields.some(f => f.value) && !confirm("Replace the current form entries?")) return;
+  resetForm();
+  notify("");
+  editing = index;
+  for (const field of fields) field.value = employees[index][field.name];
+  byId("title").textContent = "Edit employee";
+  byId("submit").textContent = "Save changes";
+  byId("clear").textContent = "Cancel edit";
+  window.scrollTo(0, 0);
+  fields[0].focus({preventScroll:true});
+}
+
+function removeEmployee(index) {
+  if (!confirm("Remove " + employees[index].fullName + " from this list?")) return;
+  removed = { index, item: employees.splice(index, 1)[0] };
+  if (editing === index) resetForm();
+  else if (editing > index) editing--;
+  saveAndRender();
+  notify(removed.item.fullName + " removed.", true);
+  window.scrollTo(0, 0);
+}
+
+byId("undo").onclick = () => {
+  if (!removed) return;
+  if (editing >= removed.index) editing++;
+  employees.splice(removed.index, 0, removed.item);
+  saveAndRender();
+  notify("Employee restored.");
+};
+byId("clear").onclick = () => {
+  resetForm();
+  if (!removed) notify("");
+  fields[0].focus();
+};
+
+// Insert user text as plain text, never as HTML.
+function render() {
+  const rows = byId("rows");
+  rows.replaceChildren();
+  byId("count").textContent = employees.length;
+  byId("empty").hidden = employees.length > 0;
+  byId("table").hidden = employees.length === 0;
+  employees.forEach((employee, index) => {
+    const row = rows.insertRow();
+    function cell(label, first, second) {
+      const td = row.insertCell();
+      td.dataset.label = label;
+      const detail = document.createElement("span");
+      detail.textContent = second;
+      td.append(document.createTextNode(first), detail);
+    }
+    cell("Employee", employee.fullName, employee.employeeId);
+    cell("Contact", employee.email, employee.phone);
+    cell("Role", employee.job, employee.department);
+    cell("Employment", employee.type, employee.joining);
+    const actions = row.insertCell();
+    const group = document.createElement("div");
+    group.className = "buttons";
+    for (const [label, action] of [["Edit", edit], ["Remove", removeEmployee]]) {
+      const button = document.createElement("button");
+      button.textContent = label;
+      button.className = label.toLowerCase();
+      button.setAttribute("aria-label", label + " " + employee.fullName);
+      button.onclick = () => action(index);
+      group.append(button);
+    }
+    actions.append(group);
+  });
+}
+
+function saveAndRender() {
+  try { sessionStorage.setItem(storageKey, JSON.stringify(employees)); }
+  catch { memoryOnly(); }
+  render();
+}
+render();
+</script>
+</body>
+</html>
